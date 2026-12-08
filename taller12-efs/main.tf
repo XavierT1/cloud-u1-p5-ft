@@ -58,7 +58,6 @@ resource "aws_vpc_security_group_egress_rule" "salida_efs" {
   to_port                      = 2049
   referenced_security_group_id = aws_security_group.mi-sg-efs.id
 }
-
 # Salida a Internet (todo el trafico para instalar paquetes)
 resource "aws_vpc_security_group_egress_rule" "salida_internet" {
   security_group_id = aws_security_group.mi-sg-efs-instancias-14.id
@@ -67,7 +66,6 @@ resource "aws_vpc_security_group_egress_rule" "salida_internet" {
 }
 
 # --- Reglas SG EFS ---
-
 # Entrada desde las instancias EC2 por el puerto 2049 (NFS)
 resource "aws_vpc_security_group_ingress_rule" "entrada_efs" {
   security_group_id            = aws_security_group.mi-sg-efs.id
@@ -78,7 +76,6 @@ resource "aws_vpc_security_group_ingress_rule" "entrada_efs" {
 }
 
 # --- Amazon EFS ---
-
 # Sistema de archivos EFS
 resource "aws_efs_file_system" "mi_efs" {
   creation_token = "mi-efs-taller12"
@@ -98,7 +95,6 @@ resource "aws_efs_mount_target" "efs_mount_targets" {
 }
 
 # --- Instancias EC2 ---
-
 resource "aws_instance" "mi_instancia_efs" {
   count                  = var.cantidad_instancias
   ami                    = var.ami_id
@@ -106,8 +102,7 @@ resource "aws_instance" "mi_instancia_efs" {
   key_name               = var.nombre_llave
   vpc_security_group_ids = [aws_security_group.mi-sg-efs-instancias-14.id]
 
-  # El EFS se monta MANUALMENTE por SSH (ver comandos en el output "comandos_montaje_efs")
-
+  # El EFS se monta MANUALMENTE por SSH 
   tags = {
     Name = "Mi instancia EFS-${count.index + 1}"
   }

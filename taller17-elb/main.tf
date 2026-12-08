@@ -71,9 +71,8 @@ resource "aws_vpc_security_group_egress_rule" "ec2_salida_internet" {
   ip_protocol       = "-1"
 }
 
-# ==========================================
+
 # INSTANCIAS EC2 (3 INSTANCIAS)
-# ==========================================
 
 resource "aws_instance" "mi_instancia_elb" {
   ami                    = var.ami_id

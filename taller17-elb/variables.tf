@@ -13,13 +13,13 @@ variable "vpc_id" {
 variable "ami_id" {
   description = "ID de la AMI"
   type        = string
-  default     = "ami-0c230065b91270bc6"
+  default     = "ami-03131b864b200af53"
 }
 
 variable "tipo_instancia" {
   description = "Tipo de la instancia"
   type        = string
-  default     = "t3.micro"
+  default     = "t2.micro"
 }
 
 variable "nombre_llave" {

@@ -82,5 +82,10 @@ resource "aws_rds_cluster" "mi-cluster" {
 
   tags = {
     Name = "Mi-Cluster-PostgreSQL-ft"
-  }
+  } 
+}
+
+resource "aws_db_cluster_snapshot" "mi-backup" {
+  db_cluster_identifier          = aws_rds_cluster.mi-cluster.id
+  db_cluster_snapshot_identifier = "mi-snapshot-22122027"
 }
